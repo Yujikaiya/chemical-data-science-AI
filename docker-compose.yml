@@ -1,0 +1,68 @@
+services:
+  # --- 本番環境 ---
+  app:
+    build:
+      context: .
+      target: production
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - E2B_API_KEY=${E2B_API_KEY:-}
+      - SANDBOX_BACKEND=local
+      - SANDBOX_PYTHON=/opt/sandbox-venv/bin/python
+
+  # --- 開発環境 ---
+  dev:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "8502:8501"
+    volumes:
+      - .:/app
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - E2B_API_KEY=${E2B_API_KEY:-}
+      - SANDBOX_BACKEND=local
+      - SANDBOX_PYTHON=/opt/sandbox-venv/bin/python
+    profiles:
+      - dev
+
+  # --- テスト実行 (unit + integration) ---
+  test:
+    build:
+      context: .
+      target: dev
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SANDBOX_BACKEND=local
+      - SANDBOX_PYTHON=/opt/sandbox-venv/bin/python
+    command: ["uv", "run", "pytest", "tests/unit/", "tests/integration/", "-v"]
+    profiles:
+      - test
+
+  # --- Eval テスト実行 (LLM API 使用) ---
+  test-eval:
+    build:
+      context: .
+      target: dev
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SANDBOX_BACKEND=local
+      - SANDBOX_PYTHON=/opt/sandbox-venv/bin/python
+    command: ["uv", "run", "pytest", "-m", "eval", "-v", "-s", "--timeout=300"]
+    profiles:
+      - test
+
+  # --- Lint ---
+  lint:
+    build:
+      context: .
+      target: dev
+    command: ["uv", "run", "ruff", "check", "src/", "app.py", "tests/"]
+    profiles:
+      - test
