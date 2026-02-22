@@ -31,10 +31,10 @@ OPENAI_API_KEY=sk-proj-xxxxx
 E2B_API_KEY=e2b_xxxxx
 ```
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `OPENAI_API_KEY` | Yes | OpenAI API key ([get one here](https://platform.openai.com/api-keys)) |
-| `E2B_API_KEY` | No | E2B sandbox API key ([get one here](https://e2b.dev/sign-in)). If not set, the E2B option is hidden from the UI and only the local sandbox is available. |
+| Variable         | Required | Description                                                                                                                                              |
+| ---------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `OPENAI_API_KEY` | Yes      | OpenAI API key ([get one here](https://platform.openai.com/api-keys))                                                                                    |
+| `E2B_API_KEY`    | No       | E2B sandbox API key ([get one here](https://e2b.dev/sign-in)). If not set, the E2B option is hidden from the UI and only the local sandbox is available. |
 
 ---
 
@@ -42,10 +42,10 @@ E2B_API_KEY=e2b_xxxxx
 
 The agent executes generated Python code in an isolated sandbox. Two backends are available:
 
-| Backend | Description | When to use |
-|---------|-------------|-------------|
-| **Local (subprocess)** | Runs code in a local subprocess within a temporary directory. State is accumulated across executions to mimic a persistent kernel. | Default. No extra setup needed. |
-| **E2B (Cloud)** | Runs code in [E2B](https://e2b.dev/), a cloud-based sandbox for AI applications. | When you need full isolation or don't want to install data science packages locally. Requires `E2B_API_KEY`. |
+| Backend                | Description                                                                                                                        | When to use                                                                                                  |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Local (subprocess)** | Runs code in a local subprocess within a temporary directory. State is accumulated across executions to mimic a persistent kernel. | Default. No extra setup needed.                                                                              |
+| **E2B (Cloud)**        | Runs code in [E2B](https://e2b.dev/), a cloud-based sandbox for AI applications.                                                   | When you need full isolation or don't want to install data science packages locally. Requires `E2B_API_KEY`. |
 
 The sandbox backend can be selected from the sidebar in the Web UI.
 
@@ -140,21 +140,21 @@ pytest -m "" -v
 
 The `Dockerfile` uses a three-stage build:
 
-| Stage | Target | Contents |
-|-------|--------|----------|
-| `base` | — | Python 3.13, system deps, sandbox venv, uv, dependency files |
-| `production` | `--target production` | Production deps only + `src/`, `app.py`, `data/` |
-| `dev` | `--target dev` | All deps (including pytest, ruff, mypy) + full project with tests |
+| Stage        | Target                | Contents                                                          |
+| ------------ | --------------------- | ----------------------------------------------------------------- |
+| `base`       | —                     | Python 3.13, system deps, sandbox venv, uv, dependency files      |
+| `production` | `--target production` | Production deps only + `src/`, `app.py`, `data/`                  |
+| `dev`        | `--target dev`        | All deps (including pytest, ruff, mypy) + full project with tests |
 
 ### docker-compose Services
 
-| Service | Command | Description |
-|---------|---------|-------------|
-| `app` | `docker compose up app` | Production app on port 8501 |
-| `dev` | `docker compose --profile dev up dev` | Dev app on port 8502 (bind-mount) |
-| `test` | `docker compose --profile test run --rm test` | Unit + Integration tests |
-| `test-eval` | `docker compose --profile test run --rm test-eval` | Eval tests (LLM API) |
-| `lint` | `docker compose --profile test run --rm lint` | Ruff linter |
+| Service     | Command                                            | Description                       |
+| ----------- | -------------------------------------------------- | --------------------------------- |
+| `app`       | `docker compose up app`                            | Production app on port 8501       |
+| `dev`       | `docker compose --profile dev up dev`              | Dev app on port 8502 (bind-mount) |
+| `test`      | `docker compose --profile test run --rm test`      | Unit + Integration tests          |
+| `test-eval` | `docker compose --profile test run --rm test-eval` | Eval tests (LLM API)              |
+| `lint`      | `docker compose --profile test run --rm lint`      | Ruff linter                       |
 
 ---
 
@@ -205,6 +205,12 @@ The `Dockerfile` uses a three-stage build:
     ├── integration/                 # Integration tests (24 tests)
     └── eval/                        # LLM eval tests (14 tests)
 ```
+
+---
+
+## Sample Data
+
+The sample CSV datasets included in `samples/` are sourced from [doyle-lab-ucla/ochem-data](https://github.com/doyle-lab-ucla/ochem-data).
 
 ---
 
